@@ -9,7 +9,7 @@ Redis (Remote Dictionary Server) is an open-source, in-memory data structure sto
 
 Redis is commonly used for caching, session management, real-time analytics, rate limiting, and messaging. It also supports optional disk persistence, replication, and clustering for production deployments.
 
-The diagram below illustrates the most common use case: the **cache-aside** (lazy loading) pattern.
+The diagram below illustrates the most common use case: the [cache-aside](https://github.com/ManiAm/relational-databases/blob/master/docs/32_application_level_caching.md#cache-aside) (lazy loading) pattern.
 
 <img src="pics/redis_usage_new.png" alt="Cache-aside pattern" width="550">
 
