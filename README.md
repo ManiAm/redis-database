@@ -7,7 +7,7 @@ A beginner-friendly, step-by-step guide to learning Redis — from installation 
 
 Redis (Remote Dictionary Server) is an open-source, in-memory data store that supports key-value data structures like strings, lists, sets, hashes, and sorted sets. Unlike traditional databases, Redis stores data in RAM, enabling ultra-fast read and write operations with low latency. It is widely used for caching, session management, real-time analytics, and pub/sub messaging in distributed systems.
 
-<img src="pics/redis_usage.png" alt="segment" width="600">
+<img src="pics/redis_usage_new.png" alt="segment" width="550">
 
 The diagram above illustrates the most common Redis use case: **caching in front of a database**. When a client requests data, the application first checks Redis (step 1). If the data is found (a cache hit), it is returned immediately from memory — no database query needed. If the data is not in the cache (a cache miss), the application fetches it from the persistent SQL database (step 2), returns it to the client, and stores a copy in Redis (step 3) so that subsequent requests for the same data are served instantly from the cache.
 
@@ -49,27 +49,59 @@ The flow works like this:
 The single-threaded design means one slow command (e.g., `KEYS *` on a large database) blocks all other clients until it finishes. Redis mitigates this at scale through:
 
 - **Multiple instances** — Run separate Redis servers on different ports to utilize more CPU cores (covered in [Multiple Redis Instances](docs/01_redis.md#multiple-redis-instances)).
-- **Pipelining** — Batch multiple commands in one network round-trip to reduce latency (covered in [Python Client](docs/13_redis_client_python.md#pipelines)).
-- **Read replicas** — Offload read traffic to replica servers (covered in [Replication](docs/11_redis_replication.md)).
-- **Redis Cluster** — Shard data across multiple nodes for horizontal scaling (covered in [Replication](docs/11_redis_replication.md#redis-cluster-horizontal-scaling)).
+- **Pipelining** — Batch multiple commands in one network round-trip to reduce latency (covered in [Python Client](docs/12_redis_client_python.md#pipelines)).
+- **Read replicas** — Offload read traffic to replica servers (covered in [Replication](docs/14_redis_replication.md)).
+- **Redis Cluster** — Shard data across multiple nodes for horizontal scaling (covered in [Replication](docs/14_redis_replication.md#redis-cluster-horizontal-scaling)).
 
 
 
 ## Documentation
 
+### Fundamentals
+
 | #  | Topic                                                         | Description                                                        |
 |----|---------------------------------------------------------------|--------------------------------------------------------------------|
 | 01 | [Getting Started](docs/01_redis.md)                           | Installation, redis-cli, logical databases, and multiple instances |
 | 02 | [Data Types](docs/02_redis_data_types.md)                     | Strings, lists, sets, sorted sets, hashes, streams, and more       |
+
+### Key Management
+
+| #  | Topic                                                         | Description                                                        |
+|----|---------------------------------------------------------------|--------------------------------------------------------------------|
 | 03 | [Key Expiration & TTL](docs/03_redis_key_ttl.md)              | Setting timeouts on keys and checking remaining TTL                |
 | 04 | [Key Scanning & Listing](docs/04_redis_key_search.md)         | Finding keys with KEYS, SCAN, and pattern matching                 |
 | 05 | [Key Management Commands](docs/05_redis_key_commands.md)      | OBJECT, RENAME, MOVE, FLUSHDB, and other key operations            |
+
+### Persistence & Messaging
+
+| #  | Topic                                                         | Description                                                        |
+|----|---------------------------------------------------------------|--------------------------------------------------------------------|
 | 06 | [Persistence & Data Storage](docs/06_redis_persistence.md)    | RDB snapshots, AOF logging, and hybrid persistence                 |
 | 07 | [Publish/Subscribe](docs/07_redis_pub_sub.md)                 | Real-time messaging with channels and pattern subscriptions        |
+
+### Performance & Atomicity
+
+| #  | Topic                                                         | Description                                                        |
+|----|---------------------------------------------------------------|--------------------------------------------------------------------|
 | 08 | [Pipelining](docs/08_redis_pipelining.md)                     | Batching commands to reduce network round-trips                    |
 | 09 | [Transactions](docs/09_redis_transaction.md)                  | MULTI/EXEC, DISCARD, and optimistic locking with WATCH             |
 | 10 | [Lua Scripting](docs/10_redis_lua.md)                         | Server-side scripting with EVAL, EVALSHA, and error handling       |
-| 11 | [Monitoring & GUI](docs/11_redis_monitor.md)                  | MONITOR, MEMORY, SLOWLOG, LATENCY, and GUI tools                   |
-| 12 | [Replication & Clustering](docs/12_redis_replication.md)      | Master-replica setup, Sentinel, and Redis Cluster                  |
-| 13 | [Client Libraries](docs/13_redis_client_libs.md)              | Overview of Redis clients for various programming languages        |
-| 14 | [Python Client](docs/14_redis_client_python.md)               | Using redis-py: data types, pipelines, transactions, WATCH         |
+
+### Client Integration
+
+| #  | Topic                                                         | Description                                                        |
+|----|---------------------------------------------------------------|--------------------------------------------------------------------|
+| 11 | [Client Libraries](docs/11_redis_client_libs.md)              | Overview of Redis clients for various programming languages        |
+| 12 | [Python Client](docs/12_redis_client_python.md)               | Using redis-py: data types, pipelines, transactions, WATCH         |
+
+### Monitoring
+
+| #  | Topic                                                         | Description                                                        |
+|----|---------------------------------------------------------------|--------------------------------------------------------------------|
+| 13 | [Monitoring & GUI](docs/13_redis_monitor.md)                  | MONITOR, MEMORY, SLOWLOG, LATENCY, and GUI tools                   |
+
+### Scaling
+
+| #  | Topic                                                         | Description                                                        |
+|----|---------------------------------------------------------------|--------------------------------------------------------------------|
+| 14 | [Replication & Clustering](docs/14_redis_replication.md)      | Master-replica setup, Sentinel, and Redis Cluster                  |

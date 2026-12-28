@@ -608,3 +608,7 @@ Finding all cities within 200 km of Palermo:
     > GEOSEARCH cities FROMMEMBER Palermo BYRADIUS 200 km ASC
     1) "Palermo"
     2) "Catania"
+
+---
+
+[← Previous: Getting Started](01_redis.md) | [Next: Key Expiration & TTL →](03_redis_key_ttl.md)

@@ -137,4 +137,8 @@ The diagram below illustrates the difference. On the left, two pipelines share t
 
 <img src="../pics/pipeline-vs-transaction.jpg" alt="Pipeline vs. Transaction" width="450">
 
-In practice, you often want both: pipeline the `MULTI`, commands, and `EXEC` together to get atomicity *and* reduced round-trips. Client libraries typically do this automatically (see [Python Client](14_redis_client_python.md) for examples).
+In practice, you often want both: pipeline the `MULTI`, commands, and `EXEC` together to get atomicity *and* reduced round-trips. Client libraries typically do this automatically (see [Python Client](12_redis_client_python.md) for examples).
+
+---
+
+[← Previous: Pipelining](08_redis_pipelining.md) | [Next: Lua Scripting →](10_redis_lua.md)

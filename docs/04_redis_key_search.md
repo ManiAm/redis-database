@@ -122,3 +122,7 @@ Limit the result:
     3) "4"
 
 To persist the sorted result, use `SORT key STORE destination_key`.
+
+---
+
+[← Previous: Key Expiration & TTL](03_redis_key_ttl.md) | [Next: Key Management Commands →](05_redis_key_commands.md)

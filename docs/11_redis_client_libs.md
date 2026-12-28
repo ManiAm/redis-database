@@ -44,4 +44,8 @@ EXPIRE user:age 3600
 EOF
 ```
 
-**Important limitation:** Each `redis-cli` invocation opens a separate TCP connection, so `WATCH`/`MULTI`/`EXEC` transactions cannot span multiple invocations — a `WATCH` issued in one connection has no effect on a `MULTI` in another. For transactional logic, use a proper client library (see [Python Client](14_redis_client_python.md)) or Lua scripting (see [Lua Scripting](10_redis_lua.md)).
+**Important limitation:** Each `redis-cli` invocation opens a separate TCP connection, so `WATCH`/`MULTI`/`EXEC` transactions cannot span multiple invocations — a `WATCH` issued in one connection has no effect on a `MULTI` in another. For transactional logic, use a proper client library (see [Python Client](12_redis_client_python.md)) or Lua scripting (see [Lua Scripting](10_redis_lua.md)).
+
+---
+
+[← Previous: Lua Scripting](10_redis_lua.md) | [Next: Python Client →](12_redis_client_python.md)

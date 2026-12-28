@@ -139,3 +139,7 @@ Key differences from standalone Redis:
 - Multi-key commands require all affected keys to reside in the **same hash slot**. Use **hash tags** (e.g., `{user}.name` and `{user}.email`) to co-locate related keys.
 
 For more details, see [Redis Enterprise Cluster Architecture](https://redis.io/technology/redis-enterprise-cluster-architecture/).
+
+---
+
+[← Previous: Monitoring & GUI](13_redis_monitor.md)

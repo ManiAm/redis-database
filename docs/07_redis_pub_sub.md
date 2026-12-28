@@ -211,3 +211,7 @@ This makes Pub/Sub well-suited for scenarios where occasional message loss is ac
 <img src="../pics/redis-pub-sub-with-streams.webp" alt="Pub/Sub vs Streams" width="950">
 
 The diagram above compares the two approaches. On the left, an Order Service publishes an event via Pub/Sub. The Notification Service and Payment Service are online and receive it immediately, but the Inventory Service is offline — its message is lost with no way to recover it. On the right, the same event is appended to a Redis Stream. Streams **retain messages in memory** with unique IDs, so consumers can read them at any time. When the Inventory Service restarts, it picks up where it left off and processes the events it missed. Messages remain in the stream until explicitly trimmed or deleted.
+
+---
+
+[← Previous: Persistence & Data Storage](06_redis_persistence.md) | [Next: Pipelining →](08_redis_pipelining.md)

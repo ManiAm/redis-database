@@ -87,3 +87,7 @@ Since Redis 4.0, enabling `aof-use-rdb-preamble yes` combines both strategies: t
 ## Disk-Based Storage with Redis Modules
 
 Extensions such as Redis on Flash (available in Redis Enterprise) allow infrequently accessed values to be offloaded to SSD while hot data remains in RAM. This reduces memory costs for large datasets without changing the Redis API.
+
+---
+
+[← Previous: Key Management Commands](05_redis_key_commands.md) | [Next: Publish/Subscribe →](07_redis_pub_sub.md)

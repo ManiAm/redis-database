@@ -81,3 +81,7 @@ the key exists without a TTL (a risk when using separate `SETNX` + `EXPIRE` call
 - **Rate limiting** — create counters that reset after a time window.
 - **Distributed locks** — acquire a lock with an automatic expiration to prevent deadlocks.
 - **Temporary data** — store one-time tokens, OTPs, or short-lived configuration.
+
+---
+
+[← Previous: Data Types](02_redis_data_types.md) | [Next: Key Scanning & Listing →](04_redis_key_search.md)

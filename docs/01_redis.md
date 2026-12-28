@@ -176,3 +176,7 @@ You can run as many instances as needed, each on a different port.
 ## Key Prefixes for Namespace Separation
 
 Whether using single or multiple instances, a common best practice is to use key prefixes (e.g., `app1:user:123`, `cache:session:abc`) for namespace separation within a single database. This avoids key collisions and makes key scanning with patterns like `SCAN 0 MATCH app1:*` straightforward.
+
+---
+
+[Next: Data Types →](02_redis_data_types.md)

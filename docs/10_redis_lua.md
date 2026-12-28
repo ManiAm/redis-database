@@ -181,3 +181,7 @@ end
 ```
 
 This allows the script to implement fallback logic or return meaningful error messages instead of terminating.
+
+---
+
+[← Previous: Transactions](09_redis_transaction.md) | [Next: Client Libraries →](11_redis_client_libs.md)

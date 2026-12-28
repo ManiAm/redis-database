@@ -128,3 +128,7 @@ Example:
     (integer) 2
 
 Prefer `UNLINK` over `DEL` when deleting large keys (e.g., a set with millions of members or a very long list), since `DEL` blocks the event loop until the memory is fully freed.
+
+---
+
+[← Previous: Key Scanning & Listing](04_redis_key_search.md) | [Next: Persistence & Data Storage →](06_redis_persistence.md)
